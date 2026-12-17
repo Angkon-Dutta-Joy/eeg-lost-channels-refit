@@ -1,0 +1,8 @@
+eegmmidb random k8 variance ratio: spline 0.98 cal 0.92 | log-det difference per lost channel: spline -1.34 cal -1.44 spline+cc +0.85 cal+cc +0.37
+eegmmidb random k16 variance ratio: spline 0.98 cal 0.91 | log-det difference per lost channel: spline -1.35 cal -1.51 spline+cc +0.81 cal+cc +0.36
+eegmmidb cluster k8 variance ratio: spline 1.07 cal 0.87 | log-det difference per lost channel: spline -1.43 cal -1.68 spline+cc +0.80 cal+cc +0.33
+eegmmidb cluster k16 variance ratio: spline 1.20 cal 0.86 | log-det difference per lost channel: spline -1.30 cal -1.70 spline+cc +0.77 cal+cc +0.30
+cho random k8 variance ratio: spline 0.97 cal 0.86 | log-det difference per lost channel: spline -1.24 cal -1.34 spline+cc +0.84 cal+cc +0.75
+cho random k16 variance ratio: spline 0.97 cal 0.85 | log-det difference per lost channel: spline -1.28 cal -1.39 spline+cc +0.82 cal+cc +0.75
+cho cluster k8 variance ratio: spline 1.06 cal 0.81 | log-det difference per lost channel: spline -1.25 cal -1.49 spline+cc +0.86 cal+cc +0.69
+cho cluster k16 variance ratio: spline 1.21 cal 0.79 | log-det difference per lost channel: spline -1.17 cal -1.52 spline+cc +0.87 cal+cc +0.68

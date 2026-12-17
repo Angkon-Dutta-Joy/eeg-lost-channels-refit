@@ -1,0 +1,43 @@
+COVARIANCE DECODER, channels lost for the whole session, 80 test participants; clean bal.acc 63.9
+ random k8: prediction change mean % (bal.acc %): spline 21.6 (59.7)  cal 19.6 (60.9)  spline+cc 13.5 (62.8)  cal+cc 10.2 (63.5)  dropfit 6.9 (63.7)
+   C2 cal+cc vs spline        10.2 vs  21.6  (+53% rel.; lower for 72, higher for 6 of 80; p 1.5e-12)
+   dropfit vs cal+cc           6.9 vs  10.2  (+32% rel.; lower for 62, higher for 13 of 80; p 2.7e-10)
+   bal.acc dropfit vs cal+cc  63.7 vs  63.5  (-0% rel.; lower for 36, higher for 39 of 80; p 0.82)
+   C3 MAE cal 6.61 vs spline 9.14 uV; lower for 80 of 80; p 7.8e-15
+ random k16: prediction change mean % (bal.acc %): spline 30.7 (57.8)  cal 29.3 (58.0)  spline+cc 20.6 (61.6)  cal+cc 14.3 (63.1)  dropfit 10.0 (63.9)
+   C2 cal+cc vs spline        14.3 vs  30.7  (+53% rel.; lower for 68, higher for 11 of 80; p 2.4e-10)
+   dropfit vs cal+cc          10.0 vs  14.3  (+30% rel.; lower for 58, higher for 18 of 80; p 8.5e-09)
+   bal.acc dropfit vs cal+cc  63.9 vs  63.1  (-1% rel.; lower for 30, higher for 46 of 80; p 0.018)
+   C3 MAE cal 6.79 vs spline 9.48 uV; lower for 80 of 80; p 7.8e-15
+ cluster k8: prediction change mean % (bal.acc %): spline 25.3 (58.7)  cal 24.6 (59.8)  spline+cc 15.4 (62.2)  cal+cc 11.1 (62.9)  dropfit 7.8 (63.9)
+   C2 cal+cc vs spline        11.1 vs  25.3  (+56% rel.; lower for 71, higher for 7 of 80; p 3.2e-13)
+   dropfit vs cal+cc           7.8 vs  11.1  (+30% rel.; lower for 67, higher for 10 of 80; p 4.6e-10)
+   bal.acc dropfit vs cal+cc  63.9 vs  62.9  (-2% rel.; lower for 28, higher for 49 of 80; p 0.015)
+   C3 MAE cal 8.31 vs spline 12.49 uV; lower for 80 of 80; p 7.8e-15
+ cluster k16: prediction change mean % (bal.acc %): spline 33.6 (56.7)  cal 37.1 (54.9)  spline+cc 23.8 (59.6)  cal+cc 17.6 (61.0)  dropfit 12.2 (62.7)
+   C2 cal+cc vs spline        17.6 vs  33.6  (+48% rel.; lower for 69, higher for 9 of 80; p 1.8e-11)
+   dropfit vs cal+cc          12.2 vs  17.6  (+31% rel.; lower for 65, higher for 11 of 80; p 4.9e-10)
+   bal.acc dropfit vs cal+cc  62.7 vs  61.0  (-3% rel.; lower for 28, higher for 49 of 80; p 0.0047)
+   C3 MAE cal 8.67 vs spline 14.77 uV; lower for 80 of 80; p 7.8e-15
+
+EEGNET, channels lost for the whole session, 80 test participants; clean bal.acc plain 78.4, chdrop 80.4
+ random k8 plain : zero 13.7 (74.2)  spline 5.1 (77.9)  cal 3.8 (78.1)  spline+res 7.8 (77.2)  cal+res 5.8 (77.9)
+   C1 cal vs spline     3.8 vs   5.1  (+25% rel.; lower for 60, higher for 15 of 80; p 4.1e-09)
+ random k8 chdrop: zero 6.9 (78.9)  spline 3.1 (79.9)  cal 2.3 (80.1)  spline+res 4.8 (79.5)  cal+res 3.6 (79.7)
+   secondary cal vs spline     2.3 vs   3.1  (+25% rel.; lower for 49, higher for 12 of 80; p 3.2e-07)
+   plain + cal vs chdrop + spline   3.8 vs   3.1  (-23% rel.; lower for 27, higher for 45 of 80; p 0.022)
+ random k16 plain : zero 19.1 (71.7)  spline 8.2 (77.3)  cal 5.8 (77.8)  spline+res 11.5 (76.0)  cal+res 8.5 (77.1)
+   C1 cal vs spline     5.8 vs   8.2  (+29% rel.; lower for 70, higher for 4 of 80; p 1.6e-11)
+ random k16 chdrop: zero 10.5 (77.5)  spline 4.9 (79.4)  cal 3.6 (79.5)  spline+res 7.3 (78.5)  cal+res 5.5 (79.0)
+   secondary cal vs spline     3.6 vs   4.9  (+25% rel.; lower for 53, higher for 13 of 80; p 7.1e-08)
+   plain + cal vs chdrop + spline   5.8 vs   4.9  (-19% rel.; lower for 28, higher for 48 of 80; p 0.0089)
+ cluster k8 plain : zero 16.1 (73.6)  spline 6.8 (77.7)  cal 4.6 (78.3)  spline+res 9.9 (76.2)  cal+res 6.7 (77.4)
+   C1 cal vs spline     4.6 vs   6.8  (+32% rel.; lower for 70, higher for 5 of 80; p 4e-13)
+ cluster k8 chdrop: zero 11.5 (77.3)  spline 4.4 (79.6)  cal 2.9 (80.0)  spline+res 6.5 (78.9)  cal+res 4.4 (79.5)
+   secondary cal vs spline     2.9 vs   4.4  (+33% rel.; lower for 61, higher for 9 of 80; p 6.9e-10)
+   plain + cal vs chdrop + spline   4.6 vs   4.4  (-4% rel.; lower for 36, higher for 37 of 80; p 0.9)
+ cluster k16 plain : zero 20.5 (71.2)  spline 11.4 (76.2)  cal 6.6 (77.4)  spline+res 15.8 (74.2)  cal+res 9.7 (76.1)
+   C1 cal vs spline     6.6 vs  11.4  (+42% rel.; lower for 77, higher for 2 of 80; p 2.1e-14)
+ cluster k16 chdrop: zero 16.3 (74.7)  spline 8.5 (78.3)  cal 4.6 (79.2)  spline+res 12.1 (76.7)  cal+res 7.1 (78.5)
+   secondary cal vs spline     4.6 vs   8.5  (+46% rel.; lower for 75, higher for 4 of 80; p 6.3e-14)
+   plain + cal vs chdrop + spline   6.6 vs   8.5  (+23% rel.; lower for 58, higher for 20 of 80; p 1.9e-05)

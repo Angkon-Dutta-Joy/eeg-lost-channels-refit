@@ -1,0 +1,15 @@
+{
+  "title": "Code, settings files and results for: Do lost EEG channels need to be reconstructed? Dropping and refitting as a baseline for per-participant motor imagery decoders",
+  "upload_type": "software",
+  "license": "mit",
+  "creators": [
+    {"name": "Angkon Dutta Joy"},
+    {"name": "Anindita Dutta"},
+    {"name": "Plabon Mondal"},
+    {"name": "Humayra Anjum Nisha"},
+    {"name": "Md. Golam Rabiul Alam"},
+    {"name": "Swakkhar Shatabda"}
+  ],
+  "description": "Analysis code, settings files and per-participant result files of a study that compares filling in lost EEG channels with dropping them and refitting the decoder.",
+  "keywords": ["EEG", "brain-computer interface", "motor imagery", "missing channels", "channel interpolation"]
+}

@@ -1,0 +1,10 @@
+S1: all-channel bal.acc ours 0.8090 published 0.8090 | k3: change 0.2222 / 0.2222, bal.acc 0.7049 / 0.7049, MAE 1.0939 / 1.0939 | k6: change 0.4549 / 0.4549, bal.acc 0.5486 / 0.5486, MAE 1.1621 / 1.1621
+S2: all-channel bal.acc ours 0.5903 published 0.5903 | k3: change 0.3993 / 0.3993, bal.acc 0.4722 / 0.4722, MAE 0.9480 / 0.9480 | k6: change 0.4583 / 0.4583, bal.acc 0.4479 / 0.4479, MAE 0.9714 / 0.9714
+S3: all-channel bal.acc ours 0.8160 published 0.8160 | k3: change 0.3403 / 0.3403, bal.acc 0.6215 / 0.6215, MAE 1.2519 / 1.2519 | k6: change 0.5243 / 0.5243, bal.acc 0.4653 / 0.4653, MAE 1.3111 / 1.3111
+S4: all-channel bal.acc ours 0.6424 published 0.6424 | k3: change 0.4097 / 0.4097, bal.acc 0.4514 / 0.4514, MAE 1.0995 / 1.0995 | k6: change 0.5590 / 0.5590, bal.acc 0.3542 / 0.3542, MAE 1.1141 / 1.1141
+S5: all-channel bal.acc ours 0.4757 published 0.4757 | k3: change 0.5938 / 0.5938, bal.acc 0.3438 / 0.3438, MAE 1.0855 / 1.0855 | k6: change 0.7257 / 0.7257, bal.acc 0.2847 / 0.2847, MAE 1.1301 / 1.1301
+S6: all-channel bal.acc ours 0.5590 published 0.5590 | k3: change 0.5104 / 0.5104, bal.acc 0.3819 / 0.3819, MAE 1.9298 / 1.9298 | k6: change 0.6285 / 0.6285, bal.acc 0.2986 / 0.2986, MAE 2.0406 / 2.0406
+S7: all-channel bal.acc ours 0.6840 published 0.6840 | k3: change 0.3576 / 0.3576, bal.acc 0.5590 / 0.5590, MAE 1.0915 / 1.0915 | k6: change 0.5486 / 0.5486, bal.acc 0.4306 / 0.4306, MAE 1.1562 / 1.1562
+S8: all-channel bal.acc ours 0.7049 published 0.7049 | k3: change 0.3194 / 0.3194, bal.acc 0.6007 / 0.6007, MAE 1.2384 / 1.2384 | k6: change 0.4965 / 0.4965, bal.acc 0.4444 / 0.4444, MAE 1.3310 / 1.3310
+S9: all-channel bal.acc ours 0.7639 published 0.7639 | k3: change 0.3542 / 0.3542, bal.acc 0.6007 / 0.6007, MAE 1.8216 / 1.8216 | k6: change 0.5694 / 0.5694, bal.acc 0.4028 / 0.4028, MAE 1.9852 / 1.9852
+largest absolute difference from the published per-participant values: clean 0.0000, flip 0.0000, bacc 0.0000, mae 0.0000
