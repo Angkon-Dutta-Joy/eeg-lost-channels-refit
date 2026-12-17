@@ -180,6 +180,19 @@ dv = J('v2_dev', 'deep.json'); S = list(dv); F(f' Development rule (24 participa
 for k in ('k8', 'k16'):
     a = np.mean([dv[s]['plain'][k]['cal+res']['chg'] for s in S]); b = np.mean([dv[s]['plain'][k]['spline']['chg'] for s in S]); c = np.mean([dv[s]['plain'][k]['cal']['chg'] for s in S])
     F(f'  {k}: cal+res {100*a:.1f}, spline {100*b:.1f}, relative reduction {100*(1-a/b):.1f}% (rule needed 20%); cal {100*c:.1f}')
+for k in ('k8', 'k16'):
+    a = np.mean([dv[s]['plain'][k]['cal+res']['chg'] for s in S]); z = np.mean([dv[s]['chdrop'][k]['zero']['chg'] for s in S])
+    F(f'  second part of the rule, {k}: cal+res on the standard network {100*a:.1f}, zero fill on the channel-dropout network {100*z:.1f}')
+lc = J('v2_dev', 'lostcal.json'); S = list(lc); F(f' Development rule for the fill ({len(S)} participants, per-trial random loss, tangent-space decoder): cal (ridge 0.01) vs spline; rule: prediction change at least 20% lower (relative, median over participants) and error lower for at least 18 of 24')
+for k in ('k8', 'k16'):
+    g = lambda n, q: np.array([lc[s][k][n][q] for s in S]); sp, ca = g('spline', 'chg'), g('cal_lam0.01', 'chg')
+    F(f'  {k}: cal {100*ca.mean():.1f}, spline {100*sp.mean():.1f}; reduction of the means {100*(1-ca.mean()/sp.mean()):.1f}%, of the medians {100*(1-np.median(ca)/np.median(sp)):.1f}%, median of the per-participant reductions {100*np.median(1-ca/sp):.1f}%; error lower for {int((g("cal_lam0.01","mae") < g("spline","mae")).sum())} of {len(S)}')
+cf = J('v2_test', 'riem.json'); S = list(cf); F(f' EEGMMIDB confirmatory run, calibration fill without correction against spline, tangent-space decoder ({len(S)} participants)')
+for k in ('k8', 'k16'):
+    g = lambda n: np.array([cf[s][k][n]['chg'] for s in S]); pv, lo, hi = wp(g('cal'), g('spline'))
+    F(f'  {k}: cal {100*g("cal").mean():.1f}, spline {100*g("spline").mean():.1f}; lower for {lo}, higher for {hi}; unadjusted p {pfmt(pv)}')
+F(' ' + open(R('v2_timing.txt'), encoding='utf-8').read().strip().replace('\n', '\n  '))
+am = J('v2_amplitude.json')['ratio_of_medians']; F(f' Stored amplitudes, Cho 2017 over EEGMMIDB (ratio of the medians over participants, prepared trials): standard deviation {am["sd"]:.1f}, median absolute value {am["median_abs"]:.1f}, median peak-to-peak range {am["peak_to_peak"]:.1f}')
 F()
 
 # ---------------------------------------------------------------- Table 6: accuracy change with intervals

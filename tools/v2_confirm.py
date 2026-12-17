@@ -12,7 +12,7 @@ import os, sys, json, glob, time
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-CACHE = os.path.join(ROOT, 'data', 'v2_cache'); OUT = os.path.join(ROOT, 'results', 'v2_test'); os.makedirs(OUT, exist_ok=True)
+CACHE = os.path.join(ROOT, 'data', 'v2_cache'); os.makedirs(CACHE, exist_ok=True); OUT = os.path.join(ROOT, 'results', 'v2_test'); os.makedirs(OUT, exist_ok=True)
 G = json.load(open(os.path.join(ROOT, 'results', 'protocol_v2_groups.json'))); DEV, TEST = G['development'], G['test']
 FS, WIN, KS, LAM, SEED, C, T = 128.0, 4.0, (8, 16), 1e-2, 20261215, 64, 512
 mode = sys.argv[1]

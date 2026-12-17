@@ -14,7 +14,7 @@ import os, sys, json, time, csv
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-RAW = os.path.join(ROOT, 'data', 'bci2a', 'raw'); CACHE = os.path.join(ROOT, 'data', 'v2_cache'); OUT = os.path.join(ROOT, 'results', 'v2_bci2a'); os.makedirs(OUT, exist_ok=True)
+RAW = os.path.join(ROOT, 'data', 'bci2a', 'raw'); CACHE = os.path.join(ROOT, 'data', 'v2_cache'); os.makedirs(CACHE, exist_ok=True); OUT = os.path.join(ROOT, 'results', 'v2_bci2a'); os.makedirs(OUT, exist_ok=True)
 PUB = os.path.join(ROOT, 'results', 'ref_preprint')
 FS, C, T, KS, LAM, MASK_SEED, SEED, DRAWS, KINDS = 250.0, 22, 1000, (3, 6), 1e-2, 20260719, 20261221, 10, ('random', 'cluster')
 NAMES = ['Fz', 'FC3', 'FC1', 'FCz', 'FC2', 'FC4', 'C5', 'C3', 'C1', 'Cz', 'C2', 'C4', 'C6', 'CP3', 'CP1', 'CPz', 'CP2', 'CP4', 'P1', 'Pz', 'P2', 'POz']

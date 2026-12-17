@@ -23,4 +23,4 @@ CHO 2017, COVARIANCE DECODER, channels lost for the whole test part, 52 particip
    dropfit vs cal+cc          13.5 vs  23.2  (+42% rel.; lower for 52, higher for 0 of 52; p 3.5e-10)
    bal.acc dropfit vs cal+cc  65.9 vs  62.9  (-5% rel.; lower for 9, higher for 42 of 52; p 1.7e-07)
    C3 MAE cal 98.37 vs spline 136.97 uV; lower for 50 of 52; p 7.3e-09
-NOTE: error values above are in the dataset's stored units; whether these are microvolts is not verified (amplitudes are about 25 times normal EEG). Prediction-change results do not depend on the unit.
+NOTE: error values above are in the dataset's stored units; whether these are microvolts is not verified. Prediction-change results do not depend on the unit.

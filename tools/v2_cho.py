@@ -12,7 +12,7 @@ import os, sys, json, time
 import numpy as np
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-RAW = os.path.join(ROOT, 'data', 'cho2017', 'raw'); CACHE = os.path.join(ROOT, 'data', 'v2_cache')
+RAW = os.path.join(ROOT, 'data', 'cho2017', 'raw'); CACHE = os.path.join(ROOT, 'data', 'v2_cache'); os.makedirs(CACHE, exist_ok=True)
 OUT = os.path.join(ROOT, 'results', 'v2_cho'); os.makedirs(OUT, exist_ok=True)
 SUBJ = list(range(1, 53)); FS, WIN, NCAL = 128.0, 3.0, 60
 KS, LAM, SEED, C, DRAWS, KINDS = (8, 16), 1e-2, 20261217, 64, 10, ('random', 'cluster')

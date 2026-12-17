@@ -11,19 +11,27 @@ dropping the channels and refitting the decoder on the calibration trials.
 
 | Folder | What it holds |
 |---|---|
-| `tools/` | One script per analysis (`v2_*.py`), data preparation, and `make_paper_assets.py`, which builds every table, figure and quoted number from the result files |
-| `docs/` | The settings files (`SETTINGS_*.md`), each written and committed before the run it describes, and `PROTOCOL_v2.md` (see the note at its top) |
+| `tools/` | One script per analysis (`v2_*.py`), data preparation, and `make_paper_assets.py`, which builds the tables, the figures and the quoted numbers from the result files |
+| `docs/` | The settings files (`SETTINGS_*.md`), each written and committed before the run it describes (analyses without a settings file are listed in Table A of S1 Text of the paper), and `PROTOCOL_v2.md` (see the note at its top) |
 | `results/` | Per-participant result files (JSON) of every analysis |
-| `results/ref_preprint/` | Third-party files of the benchmark of Lee et al., with their own licence and a note on their source |
+| `results/ref_preprint/` | Third-party files of the benchmark of Lee et al., with a note on their source |
+| `models/` | Trained EEGNet weights of the reported runs |
+| `src/ojemb/` | Library code used only by the scripts of the earlier protocol |
 
 The settings files were committed in the authors' working repository, which was not registered with a third party, so
 the order of settings and runs cannot be verified independently. For this release, notes on the authors' working
-process were removed from comments and from the opening lines of the settings files. The settings, claims and code
-are unchanged.
+process were removed from comments, from docstrings and from the opening lines of the settings files. The settings,
+the claims and the pre-written rules are unchanged.
 
-`docs/PROTOCOL_v2.md` was written for an earlier question, the filling of short gaps in time, which was stopped at the
-development stage. The study keeps its exclusion rule and its split into development and test participants. The
-scripts of that earlier work are not part of this release.
+`docs/PROTOCOL_v2.md` is an earlier protocol on missing entries in general (short gaps in time, channels never
+recorded, channels lost after calibration), scored by reconstruction error. It was set aside for the question of the
+paper; its criterion was never evaluated and no test participant was scored under it. The study keeps its exclusion
+rule and its split into development and test participants. What was run under it (reference methods on four
+development participants) is included: `tools/v2_dev_baselines.py`, `tools/v2_lib.py`, `tools/v2_st.py`,
+`src/ojemb/` and `results/v2_dev/baselines.json`. S1 Text of the paper (Note A) gives the history of the analyses,
+including two pre-written development rules that were not met.
+
+The seeds in the scripts and settings files are arbitrary integers.
 
 ## Software
 
@@ -40,8 +48,8 @@ This needs no data and reruns no analysis:
 
     python -P tools/make_paper_assets.py
 
-It reads `results/` and writes the tables to `paper/tables/`, the figures to `paper/figures/` and every quoted number
-to `paper/facts.txt`.
+It reads `results/` and writes the tables to `paper/tables/`, the figures to `paper/figures/` and the quoted numbers
+to `paper/facts.txt`. The folder `paper/` is created by the script and is ignored by git.
 
 ## Data
 
@@ -70,7 +78,8 @@ Step 1, prepared data (written to `data/v2_cache/`):
     python -P tools/v2_bci2a.py cache
 
 The participant groups are fixed in `results/protocol_v2_groups.json`. `tools/prep_eegmmidb_raw.py` and
-`tools/make_groups_v2.py` are the scripts that produced it; `make_groups_v2.py` refuses to overwrite the file.
+`tools/make_groups_v2.py` are the scripts that produced it (`prep_eegmmidb_raw.py <EEGMMIDB extracted root> data/eegmmidb_raw`);
+`make_groups_v2.py` refuses to overwrite the file.
 
 Step 2, the analyses:
 
@@ -91,9 +100,14 @@ Step 2, the analyses:
 | Corrupted channels and detection | `v2_corrupt.py eegmmidb`, `v2_corrupt.py cho` | `results/v2_corrupt/` |
 | Variance of filled channels | `v2_variance.py` | `results/v2_variance.json` |
 | Refit timing | `v2_timing.py` | `results/v2_timing.txt` (depends on the machine) |
+| Stored amplitudes of the two single-session data sets | `v2_amplitude.py` | `results/v2_amplitude.json` |
 
-The trained EEGNet weights are not included. The `deep` steps need the `train` step of the same script first, and
-retrained networks may not reproduce the EEGNet numbers exactly.
+The trained EEGNet weights of the reported runs are in `models/`. To score with them, copy the files to
+`data/v2_cache/models/` and run the `deep` step; the `train` step fits the networks again.
+
+Several scripts have a `report` argument that prints a summary of their result file. `tools/v2_equiv.py` and the text
+files in `results/` (`report.txt`, `v2_equiv.txt`, `v2_variance.txt`, `v2_ref/lostcal_ref30_summary.txt`) are such
+summaries or console output; the paper's numbers come from the JSON files through `make_paper_assets.py`.
 
 ## Names used in the code and result files
 
@@ -113,10 +127,14 @@ retrained networks may not reproduce the EEGNet numbers exactly.
 | `lostcal` | channels lost after calibration |
 | `v2_test` | the 80 EEGMMIDB test participants |
 
-Some result files hold method arms that the paper does not report (for example `zero` and `prev_lam*` in
-`results/v2_dev/lostcal.json`); they were run on development participants only.
+Other keys: `zero` (zero fill), `none` (corrupted channels left in), `flat` and `noise` (kind of corruption), `+res`
+(fill plus a calibration residual), `mae` (mean absolute error of the fill), `acc_full` (all-channel accuracy).
+
+The development result files (`results/v2_dev/`) hold method arms that the paper does not report, for example `zero`
+and `prev_lam*` in `lostcal.json`; they were run on development participants only.
 
 ## Licence
 
-The code is released under the MIT licence (`LICENSE`). The files in `results/ref_preprint/` are third-party and keep
-the licence in that folder. The data sets keep the licences of their sources.
+The code is released under the MIT licence (`LICENSE`). The result files in `results/` and the weights in `models/` are
+released under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). The files in
+`results/ref_preprint/` are third-party; see the note in that folder. The data sets keep the licences of their sources.

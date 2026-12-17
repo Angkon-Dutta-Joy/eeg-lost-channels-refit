@@ -1,11 +1,15 @@
 # Test protocol v2 (13 Dec 2026), written before any v2 number exists
 
-> Note added for the public release. This protocol was written for an earlier question of the authors, the filling
-> of short gaps in time. That work was stopped at the development stage: no test participant was scored under it,
-> and its scripts are not part of this release. The study in this repository keeps two things from it, the
-> exclusion rule of section 1 and the split into development and test participants of section 3. Sections 2 and
-> 4 to 7 do not apply to the study. The rule of section 3 that the test group is run once was not kept; S1 Text
-> of the paper lists which analyses reused test participants.
+> Note added for the public release. This protocol concerned missing entries in general: short gaps in time, channels
+> never recorded and channels lost after calibration (section 4), scored by reconstruction error, with an estimator of
+> the authors (section 5) and a criterion for calling it ahead (section 6). Under it, reference methods were run on
+> four development participants (`tools/v2_dev_baselines.py`, `tools/v2_lib.py`, `tools/v2_st.py`,
+> `results/v2_dev/baselines.json`). It was then set aside for the question of the paper. Its criterion, which refers
+> to test participants, was never evaluated, and no test participant was scored under it. The study keeps two things
+> from it: the exclusion rule of section 1 and the split into development and test participants of section 3. The
+> rule of section 3 that the test group is run once was not kept; S1 Text of the paper lists which analyses reused
+> test participants. "The first paper" and "the pilot" in this file refer to earlier unpublished work of the authors
+> on filling gaps, whose scripts (`tools/headroom_*.py`) are not part of this release.
 
 Replaces the pilot protocol of `tools/headroom_*.py`. Reason: the
 pilot numbers are biased (average reference over all channels, filtering before gaps, clipping, settings picked on

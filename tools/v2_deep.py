@@ -18,10 +18,10 @@ Fills of the 8 or 16 lost channels of a test trial (only its observed channels a
 Scored against the same network's prediction with all channels: prediction-change rate, balanced accuracy.
 
 RULE, written before any run (commit precedes results):
-  The claim for this decoder is supported only if, at BOTH 8 and 16 lost channels,
+  The journal claim is supported only if, at BOTH 8 and 16 lost channels,
   (1) plain network: cal+res has at least 20% lower prediction change than spline (relative, mean over participants), and
   (2) cal+res on the plain network is not higher in prediction change than zero fill on the chdrop network.
-  Otherwise the claim is not made. No setting is changed after seeing results; everything is reported.
+  Otherwise the paper is the short mechanism paper. No setting is changed after seeing results; everything is reported.
 
 Usage: python -P tools/v2_deep.py cache <EEGMMIDB extracted root>     (once; writes data/v2_cache/dev_S###.npz)
        python -P tools/v2_deep.py run [seeds] [epochs]                 (writes results/v2_dev/deep.json)"""
