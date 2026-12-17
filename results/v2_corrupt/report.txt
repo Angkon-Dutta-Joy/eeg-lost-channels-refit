@@ -1,0 +1,50 @@
+EEGMMIDB: 80 participants; all-channel bal.acc 63.9; channels flagged with nothing corrupted: mean 0.56, participants with at least one 6
+ flat random k8: detected 100.0% of corrupted channels, false alarms per draw 0.50, draws not handled 0
+   change % (bal.acc %): none 37.5 (54.4)  spline 22.8 (58.9)  cal+cc 10.6 (63.0)  dropfit 7.6 (63.7)
+   p: none vs spline (change) 1.1e-08  none vs cal+cc (change) 3e-14  none vs dropfit (change) 1.3e-14  | acc dropfit vs cal+cc 0.21, dropfit vs spline 1.6e-06
+ flat random k16: detected 100.0% of corrupted channels, false alarms per draw 0.41, draws not handled 0
+   change % (bal.acc %): none 40.4 (53.6)  spline 31.5 (57.2)  cal+cc 14.6 (62.4)  dropfit 10.7 (64.0)
+   p: none vs spline (change) 7.6e-05  none vs cal+cc (change) 1.2e-13  none vs dropfit (change) 2e-14  | acc dropfit vs cal+cc 0.0067, dropfit vs spline 1.6e-07
+ flat cluster k8: detected 100.0% of corrupted channels, false alarms per draw 0.48, draws not handled 0
+   change % (bal.acc %): none 38.6 (55.6)  spline 26.4 (58.8)  cal+cc 11.2 (63.2)  dropfit 8.4 (64.1)
+   p: none vs spline (change) 9.4e-08  none vs cal+cc (change) 2.2e-14  none vs dropfit (change) 9.1e-15  | acc dropfit vs cal+cc 0.05, dropfit vs spline 3.9e-07
+ flat cluster k16: detected 100.0% of corrupted channels, false alarms per draw 0.41, draws not handled 2
+   change % (bal.acc %): none 44.2 (52.7)  spline 33.1 (56.8)  cal+cc 18.1 (61.0)  dropfit 12.9 (62.2)
+   p: none vs spline (change) 9.3e-08  none vs cal+cc (change) 4.9e-13  none vs dropfit (change) 1.5e-14  | acc dropfit vs cal+cc 0.045, dropfit vs spline 6.5e-06
+ noise random k8: detected 100.0% of corrupted channels, false alarms per draw 0.50, draws not handled 0
+   change % (bal.acc %): none 43.1 (53.1)  spline 22.8 (58.9)  cal+cc 10.6 (63.0)  dropfit 7.6 (63.7)
+   p: none vs spline (change) 1.5e-08  none vs cal+cc (change) 3.6e-14  none vs dropfit (change) 3.5e-14  | acc dropfit vs cal+cc 0.21, dropfit vs spline 1.6e-06
+ noise random k16: detected 100.0% of corrupted channels, false alarms per draw 0.41, draws not handled 0
+   change % (bal.acc %): none 45.9 (50.8)  spline 31.5 (57.2)  cal+cc 14.6 (62.4)  dropfit 10.7 (64.0)
+   p: none vs spline (change) 7.2e-05  none vs cal+cc (change) 2.2e-14  none vs dropfit (change) 4.5e-14  | acc dropfit vs cal+cc 0.0067, dropfit vs spline 1.6e-07
+ noise cluster k8: detected 100.0% of corrupted channels, false alarms per draw 0.48, draws not handled 0
+   change % (bal.acc %): none 41.3 (52.7)  spline 26.4 (58.8)  cal+cc 11.2 (63.2)  dropfit 8.4 (64.1)
+   p: none vs spline (change) 2.6e-06  none vs cal+cc (change) 1.4e-14  none vs dropfit (change) 1.1e-14  | acc dropfit vs cal+cc 0.05, dropfit vs spline 3.9e-07
+ noise cluster k16: detected 100.0% of corrupted channels, false alarms per draw 0.41, draws not handled 2
+   change % (bal.acc %): none 46.8 (50.9)  spline 33.0 (56.8)  cal+cc 18.0 (61.0)  dropfit 12.8 (62.2)
+   p: none vs spline (change) 2.6e-05  none vs cal+cc (change) 1.2e-14  none vs dropfit (change) 2e-14  | acc dropfit vs cal+cc 0.045, dropfit vs spline 6.5e-06
+CHO: 52 participants; all-channel bal.acc 66.6; channels flagged with nothing corrupted: mean 0.62, participants with at least one 8
+ flat random k8: detected 100.0% of corrupted channels, false alarms per draw 0.55, draws not handled 0
+   change % (bal.acc %): none 39.6 (55.5)  spline 23.8 (62.4)  cal+cc 16.1 (65.6)  dropfit 8.9 (67.1)
+   p: none vs spline (change) 3.2e-08  none vs cal+cc (change) 7.9e-10  none vs dropfit (change) 3.5e-10  | acc dropfit vs cal+cc 0.003, dropfit vs spline 9.5e-08
+ flat random k16: detected 100.0% of corrupted channels, false alarms per draw 0.47, draws not handled 0
+   change % (bal.acc %): none 43.3 (53.2)  spline 31.1 (59.4)  cal+cc 21.9 (64.6)  dropfit 12.1 (67.0)
+   p: none vs spline (change) 1.7e-06  none vs cal+cc (change) 1.2e-08  none vs dropfit (change) 4.2e-10  | acc dropfit vs cal+cc 7.6e-06, dropfit vs spline 3.6e-08
+ flat cluster k8: detected 100.0% of corrupted channels, false alarms per draw 0.53, draws not handled 0
+   change % (bal.acc %): none 35.9 (56.6)  spline 25.1 (61.6)  cal+cc 16.7 (64.9)  dropfit 10.0 (66.9)
+   p: none vs spline (change) 5.5e-07  none vs cal+cc (change) 9.9e-09  none vs dropfit (change) 5.3e-10  | acc dropfit vs cal+cc 0.00026, dropfit vs spline 1.1e-08
+ flat cluster k16: detected 100.0% of corrupted channels, false alarms per draw 0.43, draws not handled 0
+   change % (bal.acc %): none 41.7 (53.0)  spline 33.3 (58.0)  cal+cc 24.0 (62.9)  dropfit 14.3 (65.9)
+   p: none vs spline (change) 2.1e-05  none vs cal+cc (change) 4.4e-08  none vs dropfit (change) 5.3e-10  | acc dropfit vs cal+cc 2.7e-06, dropfit vs spline 2e-09
+ noise random k8: detected 100.0% of corrupted channels, false alarms per draw 0.55, draws not handled 0
+   change % (bal.acc %): none 42.5 (56.0)  spline 23.8 (62.4)  cal+cc 16.1 (65.6)  dropfit 8.9 (67.1)
+   p: none vs spline (change) 5.4e-08  none vs cal+cc (change) 5e-10  none vs dropfit (change) 3.5e-10  | acc dropfit vs cal+cc 0.003, dropfit vs spline 9.5e-08
+ noise random k16: detected 100.0% of corrupted channels, false alarms per draw 0.47, draws not handled 0
+   change % (bal.acc %): none 47.9 (52.3)  spline 31.1 (59.4)  cal+cc 21.9 (64.6)  dropfit 12.1 (67.0)
+   p: none vs spline (change) 1.7e-06  none vs cal+cc (change) 3.5e-10  none vs dropfit (change) 3.5e-10  | acc dropfit vs cal+cc 7.6e-06, dropfit vs spline 3.6e-08
+ noise cluster k8: detected 100.0% of corrupted channels, false alarms per draw 0.53, draws not handled 0
+   change % (bal.acc %): none 41.5 (55.6)  spline 25.1 (61.6)  cal+cc 16.7 (64.9)  dropfit 10.0 (66.9)
+   p: none vs spline (change) 8.2e-09  none vs cal+cc (change) 3.5e-10  none vs dropfit (change) 3.5e-10  | acc dropfit vs cal+cc 0.00026, dropfit vs spline 1.1e-08
+ noise cluster k16: detected 100.0% of corrupted channels, false alarms per draw 0.43, draws not handled 0
+   change % (bal.acc %): none 49.6 (51.7)  spline 33.3 (58.0)  cal+cc 24.0 (62.9)  dropfit 14.3 (65.9)
+   p: none vs spline (change) 1.1e-06  none vs cal+cc (change) 5e-10  none vs dropfit (change) 3.5e-10  | acc dropfit vs cal+cc 2.7e-06, dropfit vs spline 2e-09

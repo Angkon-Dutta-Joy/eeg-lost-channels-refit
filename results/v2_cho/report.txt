@@ -1,0 +1,26 @@
+CHO 2017, COVARIANCE DECODER, channels lost for the whole test part, 52 participants, 80 test trials each (more where 120 trials per class were recorded); clean bal.acc 66.6 (10 participants at or below 55%)
+ random k8: prediction change mean % (bal.acc %): spline 22.7 (62.8)  cal 24.1 (62.2)  spline+cc 14.8 (65.8)  cal+cc 14.7 (65.6)  dropfit 7.8 (66.9)
+   C2 cal+cc vs spline        14.7 vs  22.7  (+35% rel.; lower for 46, higher for 6 of 52; p 2.3e-07)
+   cal (no correction) vs spline  24.1 vs  22.7  (-6% rel.; lower for 24, higher for 28 of 52; p 0.14)
+   dropfit vs cal+cc           7.8 vs  14.7  (+47% rel.; lower for 52, higher for 0 of 52; p 3.5e-10)
+   bal.acc dropfit vs cal+cc  66.9 vs  65.6  (-2% rel.; lower for 14, higher for 37 of 52; p 0.00021)
+   C3 MAE cal 70.84 vs spline 80.83 uV; lower for 44 of 52; p 9e-08
+ random k16: prediction change mean % (bal.acc %): spline 30.4 (59.6)  cal 32.6 (59.0)  spline+cc 21.9 (63.9)  cal+cc 22.1 (63.8)  dropfit 11.7 (66.8)
+   C2 cal+cc vs spline        22.1 vs  30.4  (+27% rel.; lower for 38, higher for 14 of 52; p 0.00013)
+   cal (no correction) vs spline  32.6 vs  30.4  (-7% rel.; lower for 18, higher for 34 of 52; p 0.048)
+   dropfit vs cal+cc          11.7 vs  22.1  (+47% rel.; lower for 52, higher for 0 of 52; p 3.5e-10)
+   bal.acc dropfit vs cal+cc  66.8 vs  63.8  (-5% rel.; lower for 13, higher for 39 of 52; p 1.7e-06)
+   C3 MAE cal 75.88 vs spline 84.45 uV; lower for 45 of 52; p 6.3e-08
+ cluster k8: prediction change mean % (bal.acc %): spline 23.8 (61.6)  cal 28.4 (60.6)  spline+cc 17.9 (64.3)  cal+cc 15.2 (65.1)  dropfit 8.9 (66.6)
+   C2 cal+cc vs spline        15.2 vs  23.8  (+36% rel.; lower for 44, higher for 8 of 52; p 6.6e-09)
+   cal (no correction) vs spline  28.4 vs  23.8  (-20% rel.; lower for 18, higher for 34 of 52; p 0.002)
+   dropfit vs cal+cc           8.9 vs  15.2  (+41% rel.; lower for 50, higher for 2 of 52; p 4.4e-10)
+   bal.acc dropfit vs cal+cc  66.6 vs  65.1  (-2% rel.; lower for 13, higher for 38 of 52; p 0.00025)
+   C3 MAE cal 89.81 vs spline 109.14 uV; lower for 50 of 52; p 1.3e-08
+ cluster k16: prediction change mean % (bal.acc %): spline 32.0 (58.9)  cal 36.7 (55.9)  spline+cc 28.0 (61.8)  cal+cc 23.2 (62.9)  dropfit 13.5 (65.9)
+   C2 cal+cc vs spline        23.2 vs  32.0  (+28% rel.; lower for 45, higher for 7 of 52; p 2.2e-07)
+   cal (no correction) vs spline  36.7 vs  32.0  (-15% rel.; lower for 16, higher for 35 of 52; p 0.0072)
+   dropfit vs cal+cc          13.5 vs  23.2  (+42% rel.; lower for 52, higher for 0 of 52; p 3.5e-10)
+   bal.acc dropfit vs cal+cc  65.9 vs  62.9  (-5% rel.; lower for 9, higher for 42 of 52; p 1.7e-07)
+   C3 MAE cal 98.37 vs spline 136.97 uV; lower for 50 of 52; p 7.3e-09
+NOTE: error values above are in the dataset's stored units; whether these are microvolts is not verified. Prediction-change results do not depend on the unit.

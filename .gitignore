@@ -1,0 +1,6 @@
+__pycache__/
+*.npy
+*.npz
+data/
+paper/
+results/v2_dev/deep_partial_fold*.json

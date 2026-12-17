@@ -1,0 +1,52 @@
+CSP + LDA, eegmmidb, 80 participants; clean bal.acc 63.9 (21 at or below 55%)
+ random k8: prediction change mean % (bal.acc %): spline 14.6 (61.2)  cal 11.3 (62.0)  spline+cc 18.7 (60.6)  cal+cc 9.1 (62.4)  dropfit 12.3 (62.9)
+   cal+cc vs spline            9.1 vs  14.6  (+37% rel.; lower for 63, higher for 15 of 80; p 8.4e-09)
+   cal+cc vs spline+cc         9.1 vs  18.7  (+51% rel.; lower for 72, higher for 5 of 80; p 2.5e-13)
+   dropfit vs cal+cc          12.3 vs   9.1  (-34% rel.; lower for 19, higher for 54 of 80; p 1.5e-05)
+   dropfit vs spline          12.3 vs  14.6  (+16% rel.; lower for 52, higher for 25 of 80; p 0.013)
+   dropfit accuracy minus all-channel accuracy: -1.0 points
+ random k16: prediction change mean % (bal.acc %): spline 21.6 (59.5)  cal 18.5 (60.2)  spline+cc 26.9 (58.3)  cal+cc 14.6 (61.1)  dropfit 16.2 (62.6)
+   cal+cc vs spline           14.6 vs  21.6  (+33% rel.; lower for 65, higher for 14 of 80; p 5.1e-07)
+   cal+cc vs spline+cc        14.6 vs  26.9  (+46% rel.; lower for 67, higher for 12 of 80; p 4.1e-11)
+   dropfit vs cal+cc          16.2 vs  14.6  (-12% rel.; lower for 27, higher for 50 of 80; p 0.016)
+   dropfit vs spline          16.2 vs  21.6  (+25% rel.; lower for 54, higher for 23 of 80; p 9.7e-06)
+   dropfit accuracy minus all-channel accuracy: -1.3 points
+ cluster k8: prediction change mean % (bal.acc %): spline 16.1 (60.4)  cal 14.9 (61.1)  spline+cc 20.3 (59.3)  cal+cc 10.8 (61.9)  dropfit 14.2 (62.3)
+   cal+cc vs spline           10.8 vs  16.1  (+33% rel.; lower for 65, higher for 12 of 80; p 1.8e-08)
+   cal+cc vs spline+cc        10.8 vs  20.3  (+46% rel.; lower for 72, higher for 7 of 80; p 5.7e-12)
+   dropfit vs cal+cc          14.2 vs  10.8  (-31% rel.; lower for 21, higher for 53 of 80; p 4.3e-05)
+   dropfit vs spline          14.2 vs  16.1  (+12% rel.; lower for 43, higher for 35 of 80; p 0.083)
+   dropfit accuracy minus all-channel accuracy: -1.6 points
+ cluster k16: prediction change mean % (bal.acc %): spline 24.8 (58.3)  cal 23.6 (58.1)  spline+cc 30.9 (56.2)  cal+cc 16.7 (60.3)  dropfit 19.8 (62.2)
+   cal+cc vs spline           16.7 vs  24.8  (+33% rel.; lower for 61, higher for 17 of 80; p 1e-07)
+   cal+cc vs spline+cc        16.7 vs  30.9  (+46% rel.; lower for 73, higher for 6 of 80; p 9.8e-13)
+   dropfit vs cal+cc          19.8 vs  16.7  (-19% rel.; lower for 23, higher for 53 of 80; p 0.0021)
+   dropfit vs spline          19.8 vs  24.8  (+20% rel.; lower for 50, higher for 29 of 80; p 0.0014)
+   dropfit accuracy minus all-channel accuracy: -1.7 points
+
+CSP + LDA, cho, 52 participants; clean bal.acc 65.5 (14 at or below 55%)
+ random k8: prediction change mean % (bal.acc %): spline 11.6 (64.2)  cal 13.1 (63.8)  spline+cc 13.8 (64.1)  cal+cc 12.7 (64.1)  dropfit 10.2 (64.7)
+   cal+cc vs spline           12.7 vs  11.6  (-10% rel.; lower for 21, higher for 31 of 52; p 0.42)
+   cal+cc vs spline+cc        12.7 vs  13.8  (+8% rel.; lower for 29, higher for 23 of 52; p 0.29)
+   dropfit vs cal+cc          10.2 vs  12.7  (+20% rel.; lower for 35, higher for 17 of 52; p 0.0014)
+   dropfit vs spline          10.2 vs  11.6  (+12% rel.; lower for 29, higher for 23 of 52; p 0.048)
+   dropfit accuracy minus all-channel accuracy: -0.8 points
+ random k16: prediction change mean % (bal.acc %): spline 18.7 (62.9)  cal 21.8 (61.6)  spline+cc 21.9 (62.1)  cal+cc 20.3 (62.2)  dropfit 14.7 (64.8)
+   cal+cc vs spline           20.3 vs  18.7  (-8% rel.; lower for 24, higher for 28 of 52; p 0.36)
+   cal+cc vs spline+cc        20.3 vs  21.9  (+7% rel.; lower for 29, higher for 22 of 52; p 0.29)
+   dropfit vs cal+cc          14.7 vs  20.3  (+27% rel.; lower for 42, higher for 10 of 52; p 7.6e-07)
+   dropfit vs spline          14.7 vs  18.7  (+21% rel.; lower for 37, higher for 15 of 52; p 0.0012)
+   dropfit accuracy minus all-channel accuracy: -0.6 points
+ cluster k8: prediction change mean % (bal.acc %): spline 13.9 (64.0)  cal 15.8 (62.6)  spline+cc 19.2 (62.3)  cal+cc 14.6 (63.4)  dropfit 11.2 (64.5)
+   cal+cc vs spline           14.6 vs  13.9  (-5% rel.; lower for 26, higher for 25 of 52; p 0.99)
+   cal+cc vs spline+cc        14.6 vs  19.2  (+24% rel.; lower for 40, higher for 12 of 52; p 1.6e-05)
+   dropfit vs cal+cc          11.2 vs  14.6  (+23% rel.; lower for 36, higher for 13 of 52; p 8.3e-05)
+   dropfit vs spline          11.2 vs  13.9  (+19% rel.; lower for 38, higher for 14 of 52; p 0.00044)
+   dropfit accuracy minus all-channel accuracy: -0.9 points
+ cluster k16: prediction change mean % (bal.acc %): spline 24.1 (61.2)  cal 26.3 (59.1)  spline+cc 32.6 (58.2)  cal+cc 22.8 (61.7)  dropfit 16.6 (64.6)
+   cal+cc vs spline           22.8 vs  24.1  (+5% rel.; lower for 31, higher for 21 of 52; p 0.17)
+   cal+cc vs spline+cc        22.8 vs  32.6  (+30% rel.; lower for 43, higher for 9 of 52; p 1e-07)
+   dropfit vs cal+cc          16.6 vs  22.8  (+27% rel.; lower for 46, higher for 6 of 52; p 3.7e-07)
+   dropfit vs spline          16.6 vs  24.1  (+31% rel.; lower for 43, higher for 9 of 52; p 6e-07)
+   dropfit accuracy minus all-channel accuracy: -0.9 points
+

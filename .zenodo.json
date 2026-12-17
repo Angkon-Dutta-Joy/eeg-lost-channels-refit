@@ -1,0 +1,44 @@
+{
+  "title": "Code, settings files and results for: Do lost EEG channels need to be reconstructed? Dropping and refitting as a baseline for per-participant motor imagery decoders",
+  "upload_type": "software",
+  "license": "mit",
+  "creators": [
+    {
+      "name": "Angkon Dutta Joy",
+      "affiliation": "BRAC University",
+      "orcid": "0009-0009-5733-8655"
+    },
+    {
+      "name": "Anindita Dutta",
+      "affiliation": "BRAC University",
+      "orcid": "0009-0001-2973-0221"
+    },
+    {
+      "name": "Plabon Mondal",
+      "affiliation": "BRAC University"
+    },
+    {
+      "name": "Humayra Anjum Nisha",
+      "affiliation": "BRAC University"
+    },
+    {
+      "name": "Md. Golam Rabiul Alam",
+      "affiliation": "BRAC University",
+      "orcid": "0000-0002-9054-7557"
+    },
+    {
+      "name": "Swakkhar Shatabda",
+      "affiliation": "BRAC University",
+      "orcid": "0000-0003-0669-072X"
+    }
+  ],
+  "description": "Analysis code, settings files, per-participant result files and trained network weights of a study that compares filling in lost EEG channels with dropping them and refitting the decoder. Code: MIT licence. Result files, weights and documents: CC BY 4.0. The files in results/ref_preprint are third-party (benchmark of Lee et al., arXiv 2612.12584) and are not covered by these licences.",
+  "keywords": [
+    "EEG",
+    "brain-computer interface",
+    "motor imagery",
+    "missing channels",
+    "channel interpolation"
+  ],
+  "version": "1.0"
+}

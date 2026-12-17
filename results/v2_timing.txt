@@ -1,0 +1,7 @@
+Tangent-space refit time on the analysis laptop (CPU, 7 repeats; median and maximum in seconds)
+EEGMMIDB: 30 trials, 56 channels: median 0.12, max 0.13
+EEGMMIDB: 30 trials, 48 channels: median 0.10, max 0.10
+Cho 2017: 120 trials, 56 channels: median 0.50, max 0.55
+Cho 2017: 120 trials, 48 channels: median 0.39, max 0.39
+BCI IV 2a: 288 trials, 19 channels: median 0.34, max 0.40
+BCI IV 2a: 288 trials, 16 channels: median 0.28, max 0.31

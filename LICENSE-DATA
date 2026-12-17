@@ -1,0 +1,11 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Angkon Dutta Joy, Anindita Dutta, Plabon Mondal, Humayra Anjum Nisha,
+Md. Golam Rabiul Alam and Swakkhar Shatabda
+
+The result files in `results/` (except `results/ref_preprint/`), the network weights in `models/` and the documents in
+`docs/` are licensed under the Creative Commons Attribution 4.0 International licence.
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The code is under the MIT licence (see `LICENSE`). The files in `results/ref_preprint/` are third-party and are not
+covered by either licence (see the note in that folder).
