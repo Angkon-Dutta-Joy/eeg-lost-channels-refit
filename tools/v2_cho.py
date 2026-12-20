@@ -1,6 +1,6 @@
 """Second dataset: Cho et al. 2017 (GigaDB 100295), 52 participants, 64 channels, left/right hand imagery.
 Settings frozen in docs/SETTINGS_CHO.md before the run. Methods identical to tools/v2_persist.py; nothing is tuned.
-Per participant: first 60 trials of each class = calibration, last 40 of each class = test (chronological).
+Per participant: first 60% of the trials of each class = calibration, last 40% of each class = test (chronological).
 Loss: one set of k = 8 or 16 channels for the whole test part; random or cluster; 10 draws;
 masks default_rng([20261217, participant, k, draw, kind]).
 

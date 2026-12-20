@@ -14,7 +14,7 @@ dropping the channels and refitting the decoder on the calibration trials.
 | `tools/` | One script per analysis (`v2_*.py`), data preparation, and `make_paper_assets.py`, which builds the tables, the figures and the quoted numbers from the result files |
 | `docs/` | The settings files (`SETTINGS_*.md`), each written and committed before the run it describes (analyses without a settings file are named in Note A and Table A of S1 Text of the paper), `DEVELOPMENT_RULES.md`, and `PROTOCOL_v2.md` (see the note at its top) |
 | `results/` | Per-participant result files (JSON) of every analysis |
-| `results/ref_preprint/` | Third-party files of the benchmark of Lee et al., with a note on their source and terms |
+| `results/ref_preprint/` | Place of the result tables of the benchmark of Lee et al., which are downloaded by `tools/fetch_benchmark_tables.py` and are not included |
 | `models/` | Trained EEGNet weights of the runs on the EEGMMIDB test participants and on Cho 2017 |
 | `src/gapfill/` | Library code used only by the scripts of the earlier protocol |
 
@@ -22,8 +22,12 @@ The settings files were committed in the authors' working repository, which was 
 the order of settings and runs cannot be verified independently. For this release, notes on the authors' working
 process were removed from comments, docstrings and the opening lines of the settings files, and the reason given at
 the top of several settings files was reworded. The settings, the claims and the pre-written rules are unchanged.
-The development scripts, the timing, the amplitude check and the square-root variant of the imputation have no
-settings file.
+The following have no settings file: the development scripts, drop and refit on the benchmark participants
+(`v2_dropfit.py <root> ref`), the covariance measures (`v2_variance.py`), `v2_equiv.py`, the timing, the amplitude
+check, the square-root variant of the imputation, and the paired accuracy tests and the table of good performers
+selected on test accuracy that `make_paper_assets.py` computes. Table A of S1 Text marks these analyses as not frozen.
+Five settings files do not name their script; the table under "Rerunning the analyses" gives the script of each
+analysis.
 
 `docs/PROTOCOL_v2.md` is an earlier protocol on missing entries in general (short gaps in time, channels never
 recorded, channels lost after calibration), scored by reconstruction error. It was set aside for the question of the
@@ -48,8 +52,10 @@ The figures use the Arial font. Some scripts call a private function of MNE-Pyth
 
 ## Rebuilding the tables, figures and numbers
 
-This needs no data and reruns no analysis:
+This needs no EEG data and reruns no analysis. The first command downloads six result tables of the benchmark of
+Lee et al. from its public repository (about 0.2 MB) and checks them against the copies used for the paper:
 
+    python -P tools/fetch_benchmark_tables.py
     python -P tools/make_paper_assets.py
 
 It reads `results/` and writes the tables to `paper/tables/`, the figures to `paper/figures/` and the quoted numbers
@@ -61,18 +67,23 @@ The data are public and are not included here.
 
 | Data set | Source | Place the files in |
 |---|---|---|
-| EEG Motor Movement/Imagery Dataset 1.0.0 | PhysioNet, https://physionet.org/content/eegmmidb/1.0.0/ | any folder; scripts take it as `<EEGMMIDB extracted root>` |
-| Cho et al. 2017 | GigaDB, data set 100295 (described in doi:10.1093/gigascience/gix034) | `data/cho2017/raw/s01.mat` to `s52.mat` |
+| EEG Motor Movement/Imagery Dataset 1.0.0 | PhysioNet, https://doi.org/10.13026/C28G6P | any folder; scripts take it as `<EEGMMIDB extracted root>` |
+| Cho et al. 2017 | GigaDB, https://doi.org/10.5524/100295 (described in doi:10.1093/gigascience/gix034) | `data/cho2017/raw/s01.mat` to `s52.mat` |
 | BCI Competition IV 2a | BNCI Horizon 2020, data set 001-2014, https://bnci-horizon-2020.eu/database/data-sets | `data/bci2a/raw/A01T.mat`, `A01E.mat`, and so on |
 
 The 30 benchmark participants and their lost-channel sets are those of the benchmark of Lee et al.
 (arXiv 2612.12584), code at https://github.com/jiwoonl/eeg-reconstruction-benchmark, commit c0efa23.
 
+`docs/SETTINGS_CHO.md` notes that participant 7 has 120 trials per class. Participants 9 and 46 do as well; the
+split rule in that file (first 60% of each class for calibration) covers all three.
+
 ## Rerunning the analyses
 
 All scripts are run from the repository root as `python -P tools/<script>.py`. The first lines of each script give
 its arguments, its settings file and the file it writes. Long runs take an optional time budget in seconds and resume
-where they stopped.
+where they stopped. A script skips participants that are already in its result file, and all result files are included
+here, so to recompute an analysis first move or delete its result file in `results/`. `v2_fillfit.py` and `v2_rcj.py`
+compare their output with the stored whole-session files, which must stay in place.
 
 Step 1, prepared data (written to `data/v2_cache/`):
 
@@ -114,9 +125,12 @@ again. The networks of the development folds (`v2_deep.py run`) were not saved, 
 retraining.
 
 Several scripts have a `report` argument that prints a summary of their result file. `tools/v2_equiv.py` and the text
-files in `results/` (`report.txt`, `v2_equiv.txt`, `v2_variance.txt`, `v2_ref/lostcal_ref30_summary.txt`) are such
-summaries or console output (the last line of `results/v2_cho/report.txt` is a note added by hand). The paper's
-numbers come through `make_paper_assets.py` from the JSON files, the third-party CSV files, `results/v2_timing.txt`
+files in `results/` (`report.txt`, `persist_report.txt`, `deep_report.txt`, `sens_report.txt`, `v2_equiv.txt`,
+`v2_variance.txt`, `v2_ref/lostcal_ref30_summary.txt`) are such summaries or console output (the last line of
+`results/v2_cho/report.txt` is a note added by hand). The p-values and the counts of participants in these text files
+were computed on unrounded differences. They differ slightly from those of the paper, which rounds the differences so
+that equal accuracies count as ties (`wp` in `make_paper_assets.py`). The paper's
+numbers come through `make_paper_assets.py` from the JSON files, the downloaded benchmark tables, `results/v2_timing.txt`
 and the last line of `results/v2_bci2a/check.txt`. `paper/tables/tab_paired.tex` is written by the script and is
 not used in the manuscript. The table numbers in the headings of `facts.txt` are internal and differ from those of
 the manuscript. Scripts in the lower rows of the table above read result files of the rows above them.
@@ -148,6 +162,15 @@ and `prev_lam*` in `lostcal.json`; they were run on development participants onl
 ## Licence
 
 The code is released under the MIT licence (`LICENSE`). The result files in `results/`, the weights in `models/` and
-the documents in `docs/` are released under CC BY 4.0 (`LICENSE-DATA`). The files in `results/ref_preprint/` are
-third-party and are covered by neither licence; see the note in that folder. The data sets keep the licences of their
-sources.
+the documents in `docs/` are released under CC BY 4.0 (`LICENSE-DATA`). The benchmark's tables that `tools/fetch_benchmark_tables.py` downloads to
+`results/ref_preprint/` are third-party, are not part of this repository and are covered by neither licence. The data sets keep the licences of their
+sources (EEG Motor Movement/Imagery Dataset: Open Data Commons Attribution License v1.0; BCI Competition IV 2a:
+CC BY-ND 4.0; Cho et al. 2017: the terms of GigaDB). The weights in `models/` were trained on the EEG Motor
+Movement/Imagery Dataset and on Cho et al. 2017; none was trained on BCI Competition IV 2a.
+
+## Citation
+
+If you use this material, please cite the paper: Angkon Dutta Joy, Anindita Dutta, Plabon Mondal, Humayra Anjum
+Nisha, Md. Golam Rabiul Alam and Swakkhar Shatabda, "Do lost EEG channels need to be reconstructed? Dropping and
+refitting as a baseline for per-participant motor imagery decoders" (Department of Computer Science and Engineering,
+BRAC University, Dhaka, Bangladesh). Contact: angkon.dutta.joy@g.bracu.ac.bd

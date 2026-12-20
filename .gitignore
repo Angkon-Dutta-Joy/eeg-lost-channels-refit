@@ -4,3 +4,4 @@ __pycache__/
 data/
 paper/
 results/v2_dev/deep_partial_fold*.json
+results/ref_preprint/*.csv

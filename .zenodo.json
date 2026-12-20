@@ -32,7 +32,7 @@
       "orcid": "0000-0003-0669-072X"
     }
   ],
-  "description": "Analysis code, settings files, per-participant result files and trained network weights of a study that compares filling in lost EEG channels with dropping them and refitting the decoder. Code: MIT licence. Result files, weights and documents: CC BY 4.0. The files in results/ref_preprint are third-party (benchmark of Lee et al., arXiv 2612.12584) and are not covered by these licences.",
+  "description": "Analysis code, settings files, per-participant result files and trained network weights of a study that compares filling in lost EEG channels with dropping them and refitting the decoder. Code: MIT licence. Result files, weights and documents: CC BY 4.0. The result tables of the benchmark of Lee et al. (arXiv 2612.12584) that the scripts read are third-party and are not included; a script downloads them from the benchmark's repository.",
   "keywords": [
     "EEG",
     "brain-computer interface",
@@ -40,5 +40,28 @@
     "missing channels",
     "channel interpolation"
   ],
-  "version": "1.0"
+  "version": "1.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Angkon-Dutta-Joy/eeg-lost-channels-refit",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.13026/C28G6P",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5524/100295",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2612.12584",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
+  ]
 }
