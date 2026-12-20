@@ -530,7 +530,7 @@ plt.rcParams.update({'font.size': 8, 'font.family': 'sans-serif', 'font.sans-ser
                      'axes.linewidth': 0.6, 'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'pdf.fonttype': 42, 'axes.titlesize': 8, 'axes.labelsize': 8})
 INK = '#222222'; PERS = '#b9bdc2'
 COL = {'spline': '#7a7f87', 'cal+cc': '#1f6fb5', 'dropfit': '#d1570d', 'cal': '#1f6fb5'}; MRK = {'spline': 's', 'cal+cc': '^', 'dropfit': 'o', 'cal': '^'}
-TIF = {'fig_scheme': 'Fig1', 'fig_bci': 'Fig2', 'fig_acc': 'Fig3', 'fig_change': 'Fig4'}
+TIF = {'fig_scheme': 'Fig1', 'fig_bci': 'Fig2', 'fig_acc': 'Fig3'}
 
 
 def save(fig, name):
@@ -585,7 +585,7 @@ h, l = axs[0, 0].get_legend_handles_labels(); fig.legend(h, l, loc='upper center
 fig.tight_layout(rect=(0, 0, 1, 0.955)); save(fig, 'fig_acc')
 
 
-# Fig 4 and Fig A of S1 Text: changed predictions, means with intervals
+# Figs A and B of S1 Text: changed predictions, means with intervals
 def intervals(name, rows, methods, labels, getter, w=0.24):
     fig, axs = plt.subplots(2, 2, figsize=(7.4, 4.6), sharey=True)
     top = 0
