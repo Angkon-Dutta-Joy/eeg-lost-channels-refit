@@ -44,11 +44,6 @@
   "access_right": "open",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/Angkon-Dutta-Joy/eeg-lost-channels-refit",
-      "relation": "isSupplementTo",
-      "scheme": "url"
-    },
-    {
       "identifier": "10.13026/C28G6P",
       "relation": "references",
       "scheme": "doi"
