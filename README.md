@@ -174,3 +174,5 @@ If you use this material, please cite the paper: Angkon Dutta Joy, Anindita Dutt
 Nisha, Md. Golam Rabiul Alam and Swakkhar Shatabda, "Do lost EEG channels need to be reconstructed? Dropping and
 refitting as a baseline for per-participant motor imagery decoders" (Department of Computer Science and Engineering,
 BRAC University, Dhaka, Bangladesh). Contact: angkon.dutta.joy@g.bracu.ac.bd
+
+Version 1.0 of this repository is archived at Zenodo: https://doi.org/10.5281/zenodo.25454844
