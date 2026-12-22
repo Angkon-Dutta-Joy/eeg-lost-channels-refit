@@ -113,6 +113,7 @@ Step 2, the analyses:
 | All-channel reference of matched dimension | `v2_dimref.py` | `results/v2_dimref/` |
 | CSP + LDA on BCI IV 2a | `v2_bci2a_csp.py` | `results/v2_bci2a/csp.json` |
 | Fill then refit; loss of the sensorimotor channels | `v2_fillfit.py eegmmidb`, `cho`, `bci2a` | `results/v2_fillfit/` |
+| Spline with the standard sphere fit | `v2_spline_sphere.py eegmmidb`, `cho`, `bci2a` | `results/v2_spline_sphere/` |
 | Good performers selected on calibration data | `v2_calsel.py eegmmidb`, `v2_calsel.py cho` | `results/v2_calsel/` |
 | Corrupted channels and detection | `v2_corrupt.py eegmmidb`, `v2_corrupt.py cho` | `results/v2_corrupt/` |
 | Variance of filled channels | `v2_variance.py` | `results/v2_variance.json` |
@@ -140,6 +141,7 @@ the manuscript. Scripts in the lower rows of the table above read result files o
 | Name | Meaning in the paper |
 |---|---|
 | `spline` | spherical spline |
+| `spline_std` | spherical spline with the sphere fit of `interpolate_bads` |
 | `cal` | calibration fill |
 | `cal+cc`, `spline+cc` | fill with covariance correction |
 | `dropfit` | drop and refit |
@@ -175,4 +177,4 @@ Nisha, Md. Golam Rabiul Alam and Swakkhar Shatabda, "Do lost EEG channels need t
 refitting as a baseline for per-participant motor imagery decoders" (Department of Computer Science and Engineering,
 BRAC University, Dhaka, Bangladesh). Contact: angkon.dutta.joy@g.bracu.ac.bd
 
-Version 1.0 of this repository is archived at Zenodo: https://doi.org/10.5281/zenodo.25454844
+This repository is archived at Zenodo. All versions: https://doi.org/10.5281/zenodo.25454843 (version 1.0: https://doi.org/10.5281/zenodo.25454844).

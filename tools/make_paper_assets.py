@@ -94,6 +94,21 @@ for k in ('k8', 'k16'):
     F(f' {k} reproduction of the published spline values: max abs difference change {np.abs(v[:,0]-o[:,0]).max():.4f}, acc {np.abs(v[:,1]-o[:,1]).max():.4f}, error {np.abs(v[:,2]-o[:,2]).max():.4f}')
     p, lo, hi = wp([ref[s][k]['cal']['mae'] for s in S30], [ref[s][k]['spline']['mae'] for s in S30]); F(f' {k} error cal vs spline: lower for {lo} of 30, p {pfmt(p)}')
     p, lo, hi = wp([ref[s][k]['cal']['chg'] for s in S30], [ref[s][k]['spline']['chg'] for s in S30]); F(f' {k} prediction change, cal vs spline: lower for {lo}, higher for {hi} of 30, p {pfmt(p)}')
+# balanced accuracy with per-trial loss: drop and refit against the two corrected fills (added after the manuscript was drafted; no settings file)
+F('PER-TRIAL LOSS, BALANCED ACCURACY: drop and refit minus each corrected fill (percentage points, 95% bootstrap interval, Wilcoxon p unadjusted)')
+te80 = J('v2_test', 'riem.json'); pw80 = J('v2_test', 'persist_riem.json'); S80 = list(te80); S24 = [s for s in S30 if s in te80]
+for k in ('k8', 'k16'):
+    sets = (('30 benchmark participants, benchmark channel sets', S30, lambda s, n: dref[s][k]['bacc'] if n == 'dropfit' else ref[s][k][n]['bacc']),
+            (f'the {len(S24)} of them in the test group, benchmark channel sets', S24, lambda s, n: dref[s][k]['bacc'] if n == 'dropfit' else ref[s][k][n]['bacc']),
+            (f'the same {len(S24)}, our per-trial channel sets', S24, lambda s, n: te80[s][k][n]['bacc']),
+            (f'the same {len(S24)}, whole-session random loss', S24, lambda s, n: pw80[s]['random'][k][n]['bacc']),
+            ('80 test participants, our per-trial channel sets', S80, lambda s, n: te80[s][k][n]['bacc']),
+            ('80 test participants, whole-session random loss', S80, lambda s, n: pw80[s]['random'][k][n]['bacc']))
+    for lab, SS, get in sets:
+        d_ = np.array([get(s, 'dropfit') for s in SS])
+        for n in ('cal+cc', 'spline+cc'):
+            o_ = np.array([get(s, n) for s in SS]); bb = boot(100 * (d_ - o_)); pq = wp(o_, d_)
+            F(f' {k}, {lab}: dropfit {100*d_.mean():.1f}, {n} {100*o_.mean():.1f}; difference {bb[0]:+.1f} [{bb[1]:+.1f}, {bb[2]:+.1f}], refit higher for {pq[1]}, lower for {pq[2]} of {len(SS)}, p {pfmt(pq[0])}')
 F()
 
 # ---------------------------------------------------------------- data for the main tables
@@ -395,20 +410,21 @@ F(f'  Holm over 20 (prediction change): largest adjusted p {pfmt(holm(pb).max())
 ec = [wp([bref[s][k]['cal']['mae'] for s in S9], [bref[s][k]['spline']['mae'] for s in S9]) for k in ('k3', 'k6')]
 F(f'  error cal vs spline: lower for {ec[0][1]} and {ec[1][1]} of 9, p {pfmt(ec[0][0])}, {pfmt(ec[1][0])}')
 BC = [('random', 'k3'), ('random', 'k6'), ('cluster', 'k3'), ('cluster', 'k6')]; BL = {('random', 'k3'): '3, random', ('random', 'k6'): '6, random', ('cluster', 'k3'): '3, neighbouring', ('cluster', 'k6'): '6, neighbouring'}
-t = '\\begin{tabular}{lrrrrrrr}\n\\toprule\n & \\multicolumn{3}{c}{Prediction change (balanced accuracy)} & \\multicolumn{2}{c}{Refit minus spline} & \\multicolumn{2}{c}{Refit minus cal.\\ fill + corr.} \\\\\n\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}\nLost channels & Spline & Cal.\\ fill + corr. & Refit & Difference & $p_{\\mathrm{adj}}$ & Difference & $p$ \\\\\n\\midrule\n'
-b1, b3, rowsb = [], [], []
+t = '\\begin{tabular}{lrrrrrrr}\n\\toprule\n & \\multicolumn{3}{c}{Prediction change (balanced accuracy)} & \\multicolumn{2}{c}{Refit minus spline} & \\multicolumn{2}{c}{Refit minus cal.\\ fill + corr.} \\\\\n\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}\nLost channels & Spline & Cal.\\ fill + corr. & Refit & Difference & $p_{\\mathrm{adj}}$ & Difference & $p_{\\mathrm{adj}}$ \\\\\n\\midrule\n'
+b1, b2, b3, rowsb = [], [], [], []
 for kind, k in BC:
     g = lambda n, q='bacc': np.array([bper[s][kind][k][n][q] for s in S9])
-    p1, lo1, hi1 = wp(g('dropfit'), g('spline')); p2, lo2, hi2 = wp(g('dropfit'), g('cal+cc')); p3, lo3, hi3 = wp(g('cal+cc', 'chg'), g('spline', 'chg')); b1.append(p1); b3.append(p3)
+    p1, lo1, hi1 = wp(g('dropfit'), g('spline')); p2, lo2, hi2 = wp(g('dropfit'), g('cal+cc')); p3, lo3, hi3 = wp(g('cal+cc', 'chg'), g('spline', 'chg')); b1.append(p1); b2.append(p2); b3.append(p3)
     d1, d2 = boot(100 * (g('dropfit') - g('spline'))), boot(100 * (g('dropfit') - g('cal+cc')))
     rowsb.append((kind, k, g, d1, d2, p2))
     F(f' whole-session {BL[(kind,k)]}: ' + '; '.join(f'{n} {100*g(n,"chg").mean():.1f} ({100*g(n).mean():.1f})' for n in ('spline', 'cal', 'spline+cc', 'cal+cc', 'dropfit')) + f' | loss vs all-channel: spline {sg(100*(g("spline")-afb).mean())}, cal+cc {sg(100*(g("cal+cc")-afb).mean())}, refit {sg(100*(g("dropfit")-afb).mean())}')
     F(f'   B1 refit minus spline accuracy {sg(d1[0])} [{sg(d1[1])}, {sg(d1[2])}], refit higher for {hi1}, lower for {lo1} of 9, p {pfmt(p1)} | B2 refit minus cal+cc {sg(d2[0])} [{sg(d2[1])}, {sg(d2[2])}], higher for {hi2}, lower for {lo2}, p {pfmt(p2)} | B3 change cal+cc vs spline lower for {lo3}, higher for {hi3}, p {pfmt(p3)} | refit vs cal+cc change p {pfmt(wp(g("dropfit","chg"), g("cal+cc","chg"))[0])}; error cal {g("cal","mae").mean():.2f} vs spline {g("spline","mae").mean():.2f}')
-h1, h3 = holm(b1), holm(b3)
+h1, h2, h3 = holm(b1), holm(b2), holm(b3)
 F(f' B1 Holm-adjusted p: ' + ', '.join(pfmt(x) for x in h1) + ' | B3 Holm-adjusted p: ' + ', '.join(pfmt(x) for x in h3))
+F(f' refit minus cal+cc accuracy, Holm-adjusted p over the four conditions (added after the runs): ' + ', '.join(pfmt(x) for x in h2))
 for i, (kind, k, g, d1, d2, p2) in enumerate(rowsb):
     c = lambda n: f'{100*g(n,"chg").mean():.1f} ({100*g(n).mean():.1f})'
-    t += f'{BL[(kind, k)]} & {c("spline")} & {c("cal+cc")} & {c("dropfit")} & ${sg(d1[0])}$ [${sg(d1[1])}$, ${sg(d1[2])}$] & {pfmt(h1[i])} & ${sg(d2[0])}$ [${sg(d2[1])}$, ${sg(d2[2])}$] & {pfmt(p2)} \\\\\n'
+    t += f'{BL[(kind, k)]} & {c("spline")} & {c("cal+cc")} & {c("dropfit")} & ${sg(d1[0])}$ [${sg(d1[1])}$, ${sg(d1[2])}$] & {pfmt(h1[i])} & ${sg(d2[0])}$ [${sg(d2[1])}$, ${sg(d2[2])}$] & {pfmt(h2[i])} \\\\\n'
 write('tab_bci.tex', t + '\\bottomrule\n\\end{tabular}\n'); F()
 
 # ---------------------------------------------------------------- Riemannian imputation comparator and dimension-matched reference
@@ -500,6 +516,8 @@ for ds, (o, rc, dm, ks, dims, nch) in OLDW.items():
     b1, b2 = boot(100 * (T_('dropfit') - T_('spline'))), boot(100 * (T_('dropfit') - T_('full'))); p1, p2 = wp(T_('spline'), T_('dropfit')), wp(T_('full'), T_('dropfit'))
     F(f' {ds}, ten sensorimotor channels lost (n={len(Sx)}): all-channel {100*T_("full").mean():.1f}; ' + '; '.join(f'{n} {100*T_(n).mean():.1f}' for n in ('spline', 'cal+cc', 'dropfit', 'spline+refit', 'cal+refit')))
     F(f'   dropfit minus spline {b1[0]:+.1f} [{b1[1]:+.1f}, {b1[2]:+.1f}], higher for {p1[1]}, lower for {p1[2]}, p {pfmt(p1[0])} | dropfit minus all-channel {b2[0]:+.1f} [{b2[1]:+.1f}, {b2[2]:+.1f}], higher for {p2[1]}, lower for {p2[2]}, p {pfmt(p2[0])}')
+    for n in ('cal+cc', 'spline+cc'):
+        bb = boot(100 * (T_('dropfit') - T_(n))); pq = wp(T_(n), T_('dropfit')); F(f'   targeted, dropfit minus {n} ({100*T_(n).mean():.1f}) {bb[0]:+.1f} [{bb[1]:+.1f}, {bb[2]:+.1f}], higher for {pq[1]}, lower for {pq[2]}, p {pfmt(pq[0])}; {n} minus all-channel {100*(T_(n)-T_("full")).mean():+.1f}')
     F(f'   spline minus all-channel {100*(T_("spline")-T_("full")).mean():+.1f}; largest absolute mean difference of a fill+refit arm from dropfit {100*max(abs((T_(n)-T_("dropfit")).mean()) for n in ("spline+refit", "cal+refit")):.2f}')
     t2 += f'{ds} & {100*T_("full").mean():.1f} & ' + ' & '.join(f'{100*T_(n).mean():.1f}' for n in ('spline', 'cal+cc', 'dropfit', 'spline+refit', 'cal+refit')) + f' & ${sg(b1[0])}$ [${sg(b1[1])}$, ${sg(b1[2])}$] & ${sg(b2[0])}$ [${sg(b2[1])}$, ${sg(b2[2])}$] \\\\\n'
     for n in ('spline+refit', 'cal+refit'):
@@ -520,6 +538,30 @@ for ds, (o, rc, dm, ks, dims, nch) in OLDW.items():
             F(f'   dropfit minus all-channel, {k[1:]} {kind}: draws that lose C3 or C4 {100*cen.mean():+.1f}, other draws {100*oth.mean():+.1f}; difference {b[0]:+.1f} [{b[1]:+.1f}, {b[2]:+.1f}], p {pfmt(pv[0])} ({len(cen)} of {len(Sx)} participants have both kinds of draw)')
 F(f' stratification by C3 or C4: {len(STRAT)} tests, smallest unadjusted p {pfmt(min(STRAT))}, smallest Holm-adjusted p over the {len(STRAT)} {pfmt(holm(STRAT).min())}')
 write('tab_fillfit.tex', t + '\\bottomrule\n\\end{tabular}\n'); write('tab_target.tex', t2 + '\\bottomrule\n\\end{tabular}\n'); F()
+# spline with the standard sphere fit of MNE-Python (docs/SETTINGS_SPLINE_SPHERE.md; sensitivity analysis)
+SPH = {'EEGMMIDB': 'eegmmidb.json', 'Cho 2017': 'cho.json', 'BCI IV 2a': 'bci2a.json'}
+if all(os.path.exists(R('v2_spline_sphere', f)) for f in SPH.values()):
+    F('SPLINE WITH THE STANDARD SPHERE FIT (tangent-space decoder kept; balanced accuracy; differences in percentage points with 95% bootstrap interval)')
+    t = '\\begin{tabular}{llrrrrrr}\n\\toprule\n & & \\multicolumn{3}{c}{Spline, decoder kept} & & \\multicolumn{2}{c}{Refit minus sphere-fit spline} \\\\\n\\cmidrule(lr){3-5}\\cmidrule(lr){7-8}\nData set & Lost channels & Benchmark & Sphere fit & Sphere fit minus benchmark & Refit & Difference & $p_{\\mathrm{adj}}$ \\\\\n\\midrule\n'
+    for ds, (o, rc, dm, ks, dims, nch) in OLDW.items():
+        sp = J('v2_spline_sphere', SPH[ds]); ff = FFD[ds]; Sx = sorted(sp, key=int); assert set(Sx) == set(o), ds; rows_, ps, ps0 = [], [], []
+        for kind in ('random', 'cluster'):
+            for k in ks:
+                g = lambda n: np.array([np.mean([d_[n] for d_ in sp[s][kind][k]]) for s in Sx])
+                assert np.allclose(g('spline'), [o[s][kind][k]['spline']['bacc'] for s in Sx], atol=1e-9)
+                df = np.array([o[s][kind][k]['dropfit']['bacc'] for s in Sx]); pv = wp(g('spline_std'), df); p0 = wp(g('spline'), df); ps.append(pv[0]); ps0.append(p0[0])
+                rows_.append((f'{k[1:]}, ' + ('random' if kind == 'random' else 'neighbouring'), g('spline'), g('spline_std'), df, pv, max(d_['wdiff'] for s in Sx for d_ in sp[s][kind][k])))
+        H, H0 = holm(ps), holm(ps0)
+        for i, (lab, a, b, df, pv, wd) in enumerate(rows_):
+            b1, b2 = boot(100 * (b - a)), boot(100 * (df - b)); pd = wp(a, b)
+            F(f' {ds}, {lab} (n={len(Sx)}): benchmark spline {100*a.mean():.1f}, sphere-fit spline {100*b.mean():.1f}; sphere fit minus benchmark {b1[0]:+.2f} [{b1[1]:+.2f}, {b1[2]:+.2f}], sphere fit higher for {pd[1]}, lower for {pd[2]}, p {pfmt(pd[0])} | refit {100*df.mean():.1f}; refit minus sphere-fit spline {b2[0]:+.1f} [{b2[1]:+.1f}, {b2[2]:+.1f}], higher for {pv[1]}, lower for {pv[2]}, p {pfmt(pv[0])}, Holm {pfmt(H[i])} (benchmark spline: Holm over the same four {pfmt(H0[i])}) | largest absolute difference of the two interpolation matrices {wd:.3g}')
+            t += (ds if i == 0 else '') + f' & {lab} & {100*a.mean():.1f} & {100*b.mean():.1f} & ${b1[0]:+.2f}$ [${b1[1]:+.2f}$, ${b1[2]:+.2f}$] & {100*df.mean():.1f} & ${sg(b2[0])}$ [${sg(b2[1])}$, ${sg(b2[2])}$] & {pfmt(H[i])} \\\\\n'
+        a, b, df = np.array([sp[s]['targeted']['spline'] for s in Sx]), np.array([sp[s]['targeted']['spline_std'] for s in Sx]), np.array([ff[s]['targeted']['dropfit'] for s in Sx])
+        assert np.allclose(a, [ff[s]['targeted']['spline'] for s in Sx], atol=1e-9)
+        b1, b2 = boot(100 * (b - a)), boot(100 * (df - b)); pv = wp(b, df); pd = wp(a, b)
+        F(f' {ds}, ten sensorimotor channels (n={len(Sx)}): benchmark spline {100*a.mean():.1f}, sphere-fit spline {100*b.mean():.1f}; sphere fit minus benchmark {b1[0]:+.2f} [{b1[1]:+.2f}, {b1[2]:+.2f}], sphere fit higher for {pd[1]}, lower for {pd[2]}, p {pfmt(pd[0])} | refit {100*df.mean():.1f}; refit minus sphere-fit spline {b2[0]:+.1f} [{b2[1]:+.1f}, {b2[2]:+.1f}], higher for {pv[1]}, lower for {pv[2]}, p {pfmt(pv[0])} (unadjusted) | largest absolute difference of the two interpolation matrices {max(sp[s]["targeted"]["wdiff"] for s in Sx):.3g}')
+        t += f' & 10, sensorimotor & {100*a.mean():.1f} & {100*b.mean():.1f} & ${b1[0]:+.2f}$ [${b1[1]:+.2f}$, ${b1[2]:+.2f}$] & {100*df.mean():.1f} & ${sg(b2[0])}$ [${sg(b2[1])}$, ${sg(b2[2])}$] & {pfmt(pv[0])}$^{{\\ast}}$ \\\\\n' + ('\\midrule\n' if ds != 'BCI IV 2a' else '')
+    write('tab_sphere.tex', t + '\\bottomrule\n\\end{tabular}\n'); F()
 
 open(os.path.join(ROOT, 'paper', 'facts.txt'), 'w', encoding='utf-8').write('\n'.join(facts) + '\n')
 # ---------------------------------------------------------------- figures
@@ -632,6 +674,7 @@ box(27, -2, 38, 7.5, '3. Drop the channels and refit\n(calibration trials)', ec=
 for y in (21.25, 11.75, 1.75):
     arrow(21.4, 13.5, 26.6, y)
 arrow(46, 30.6, 46, 25.4, ls=(0, (3, 2)))
+ax.plot([65.4, 68.5, 68.5], [33, 33, 9.6], color=INK, lw=0.7, linestyle=(0, (3, 2))); arrow(68.5, 9.6, 65.4, 9.6, ls=(0, (3, 2)))  # the covariance also reaches route 2
 ax.plot([65.4, 80], [44.5, 44.5], color=INK, lw=0.7); arrow(80, 44.5, 80, 23.4)  # the same decoder, kept
 ax.plot([3.5, 3.5], [34.6, 1.75], color=COL['dropfit'], lw=1.0); arrow(3.5, 1.75, 26.6, 1.75, col=COL['dropfit'], lw=1.0)
 ax.text(2.0, 12, 'calibration trials', rotation=90, fontsize=8, color=INK, ha='center', va='center')
