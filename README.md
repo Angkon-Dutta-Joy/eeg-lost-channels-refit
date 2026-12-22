@@ -24,7 +24,8 @@ process were removed from comments, docstrings and the opening lines of the sett
 the top of several settings files was reworded. The settings, the claims and the pre-written rules are unchanged.
 The following have no settings file: the development scripts, drop and refit on the benchmark participants
 (`v2_dropfit.py <root> ref`), the covariance measures (`v2_variance.py`), `v2_equiv.py`, the timing, the amplitude
-check, the square-root variant of the imputation, and the paired accuracy tests and the table of good performers
+check, the square-root variant of the imputation, and the paired accuracy tests (among them the Holm adjustment of the second comparison of Table 1, the
+per-trial accuracy tests and the tests with the sensorimotor channels lost) and the table of good performers
 selected on test accuracy that `make_paper_assets.py` computes. Table A of S1 Text marks these analyses as not frozen.
 Five settings files do not name their script; the table under "Rerunning the analyses" gives the script of each
 analysis.
@@ -82,8 +83,8 @@ split rule in that file (first 60% of each class for calibration) covers all thr
 All scripts are run from the repository root as `python -P tools/<script>.py`. The first lines of each script give
 its arguments, its settings file and the file it writes. Long runs take an optional time budget in seconds and resume
 where they stopped. A script skips participants that are already in its result file, and all result files are included
-here, so to recompute an analysis first move or delete its result file in `results/`. `v2_fillfit.py` and `v2_rcj.py`
-compare their output with the stored whole-session files, which must stay in place.
+here, so to recompute an analysis first move or delete its result file in `results/`. `v2_fillfit.py`, `v2_rcj.py` and
+`v2_spline_sphere.py` compare their output with the stored whole-session files, which must stay in place.
 
 Step 1, prepared data (written to `data/v2_cache/`):
 
